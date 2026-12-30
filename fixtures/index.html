@@ -1,0 +1,9 @@
+<!doctype html><title>Playback Check</title><body>Player test<canvas height=180 width=320></canvas><video autoplay muted controls></video>
+   <script>
+   const c=document.querySelector('canvas'),ctx=c.getContext('2d'),v=document.querySelector('video');
+   setInterval(()=>{ctx.fillStyle='#5560be';ctx.fillRect(0,0,320,180);ctx.fillStyle='#f0be76';ctx.fillRect(Date.now()/15%240,30,60,80)},40);
+   const st=c.captureStream(25);v.srcObject=st;v.play();
+   for(const [type,name] of [['video/webm;codecs=vp8','webm'],['video/mp4;codecs=avc1.42001E','mp4']]){
+    try{const rec=new MediaRecorder(st,{mimeType:type});rec.ondataavailable=e=>{const r=new FileReader();r.onload=()=>window['sample'+name]=r.result;r.readAsDataURL(e.data)};rec.start();setTimeout(()=>rec.stop(),3200)}catch(e){document.body.append(e.message)}
+   }
+   </script></body>
