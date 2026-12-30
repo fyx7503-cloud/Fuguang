@@ -1,0 +1,17 @@
+# Local builds and IDE state
+*.exe
+*.pdb
+*.log
+.vs/
+bin/
+obj/
+*.user
+# Test WebView2 data, settings and caches
+profile/
+testprofile/
+*.WebView2/
+__pycache__/
+home.png
+edit.png
+playing.png
+dusk.png
